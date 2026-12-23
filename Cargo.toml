@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = [".", "core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Kuroizawa/PhysicalEconomy"
+publish = false
+
+[package]
+name = "physical-economy"
+description = "Physical items as money: a /bank on top of PVault balances"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors = ["Kuroizawa"]
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+physical-economy-core = { path = "core" }
+# Do not call `get_version()`: its list of Minecraft versions differs between server builds, and a
+# plugin that uses it only loads on the build it was compiled for.
+pumpkin-plugin-api = "0.3.0"
+pvault-ipc = { git = "https://github.com/vyPal/PVault", rev = "c485b521eeb56b38016765533de965be73024b15" }
+pvault-proto = { git = "https://github.com/vyPal/PVault", rev = "c485b521eeb56b38016765533de965be73024b15" }
+serde_json = "1"
+tracing = "0.1"
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true
+
+# The crash simulations run several hundred thousand transactions.
+[profile.test]
+opt-level = 2

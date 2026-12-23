@@ -1,0 +1,81 @@
+# PhysicalEconomy settings. After a change: /bank admin reload
+# README.md explains everything in detail.
+
+[settings]
+# Language of messages: lang/<name>.toml. Included: en, tr
+language = "en"
+# true: every player sees the language of their own client, if there is a file for it.
+player_language = false
+# Players in creative mode can make any item, so they cannot use the bank.
+allow_creative = false
+# A client in creative mode tells the server which item it holds, and the server believes it.
+#   "all"    = no money can be created in creative mode, not even plain gold
+#   "custom" = only custom money (banknotes) is blocked
+#   "off"    = no protection
+creative_guard = "all"
+# Ask the server to save (save-all) at most this many seconds after a transaction, so a crash
+# undoes less. 0 = off.
+save_after_seconds = 60
+
+[resource_pack]
+# Put the pack on a web server and enter its address and SHA-1 (README: "Resource pack").
+enabled = false
+url = "https://example.com/physicaleconomy-java.zip"
+sha1 = ""
+# Clients older than 1.21.4 cannot show the pack. Leave this off if you let them in.
+required = false
+prompt = "Accept the resource pack to see the banknotes."
+
+# --- Money -----------------------------------------------------------------------------------
+# [currency.match]: conditions an item has to meet to be money. ALL of them.
+# [currency.give] : added to the item that a withdrawal hands out.
+# If several entries match, the one with the most conditions counts.
+# Do not rely on custom_name or enchantments alone: players can fake them with an anvil!
+
+# Plain gold. Nine nuggets are one ingot and nine ingots are one block, so the values have to
+# keep that ratio. Otherwise players print money at a crafting table.
+[[currency]]
+id = "gold_nugget"
+name = "Gold nugget"     # shown in messages; without it the item's name or the id is used
+value = "1"
+[currency.match]
+item = "minecraft:gold_nugget"
+
+[[currency]]
+id = "gold_ingot"
+name = "Gold ingot"
+value = "9"
+[currency.match]
+item = "minecraft:gold_ingot"
+
+[[currency]]
+id = "gold_block"
+name = "Gold block"
+value = "81"
+# withdraw = false       # could only be deposited then
+[currency.match]
+item = "minecraft:gold_block"
+
+# Banknotes are recognised by custom_data, which cannot be made in survival mode. Remove the
+# "#" to use them.
+# [[currency]]
+# id = "banknote_100"
+# value = "100"
+# [currency.match]
+# item = "minecraft:paper"
+# custom_data = { physicaleconomy = { para = "banknote_100" } }
+# [currency.give]
+# custom_name = "&a&lBanknote &7(100)"
+# lore = ["&7Worth: &f100"]
+# item_model = "physicaleconomy:banknote_100"
+
+# [[currency]]
+# id = "banknote_1000"
+# value = "1000"
+# [currency.match]
+# item = "minecraft:paper"
+# custom_data = { physicaleconomy = { para = "banknote_1000" } }
+# [currency.give]
+# custom_name = "&d&lBanknote &7(1000)"
+# lore = ["&7Worth: &f1000"]
+# item_model = "physicaleconomy:banknote_1000"
